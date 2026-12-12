@@ -1,0 +1,14 @@
+step,rows_before,rows_after,values_changed,reason
+drop exact duplicates,6161,6101,60,double export: identical rows incl. delivery_id
+standardise plant names,6101,6101,1057,Russian/English/case variants
+standardise supplier_type,6101,6101,1007,"ЛПХ = household plot; blanks kept as ""unknown"" (excluded from Test A only)"
+parse dates,6101,6101,1797,dd.mm.yyyy and yyyy/mm/dd converted to ISO dates
+fat_pct comma -> dot,6101,6101,915,Russian decimal comma
+somatic_cells_k blanks -> NaN (kept),6101,6101,40,"lab result in accepted column is still valid; row kept, value left missing"
+temp_c > 25 treated as Fahrenheit -> Celsius,6101,6101,40,raw milk at a plant gate cannot be 33-60 °C; values match 0-15 °C after conversion
+drop missing litres,6101,6071,30,volume is needed for Test B; cannot be imputed for one delivery
+drop negative litres,6071,6063,8,"sign error, true value unknown"
+"drop litres > 30,000",6063,6058,5,99999 is a placeholder; a milk tanker holds at most about 25-30 t
+accepted labels -> 0/1,6058,6058,809,да/нет/yes/no
+IQR outlier check on litres (kept),6058,6058,0,"120 rows outside 1.5*IQR within supplier type; all are physically possible tanker loads, so kept"
+"add month, season, rejected, accepted_litres",6058,6058,0,derived fields used by the tests

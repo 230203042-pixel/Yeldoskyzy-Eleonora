@@ -1,0 +1,3 @@
+test,method,group1,mean1,n1,group2,mean2,n2,difference,ci95_low,ci95_high,statistic,p_value,p_holm,decision
+"A: rejection rate, household vs farm","Pearson chi-square (2x2, no continuity correction)",household,0.337,3362,farm,0.0418,2681,0.2952,0.2775,0.3129,794.74,7.492770214037707e-175,1.4985540428075413e-174,H0 rejected
+"B: accepted litres per plant-day, winter vs summer",Welch two-sample t-test,winter (Nov-Feb),16129.5,360,summer (May-Aug),28229.2,369,-12099.6,-14070.8,-10128.5,-12.05,2.036370989098133e-30,2.036370989098133e-30,H0 rejected

@@ -1,0 +1,20 @@
+column,meaning,type,unit,allowed_range,missing_value_code
+delivery_id,Anonymous delivery number,text,-,D00001-D99999,none (unique)
+date,Day the milk arrived at the plant gate,date,YYYY-MM-DD,2025-01-01 to 2025-12-31,none
+plant,FoodMaster plant that received the milk,categorical,-,"Yesik, Shymkent, Pavlodar",none
+supplier_id,"Anonymous supplier code (CP = collection point, FM = farm)",text,-,"CP-0001..CP-0260, FM-0001..FM-0120",none
+supplier_type,household = milk from household plots via collection point; farm = organised dairy farm,categorical,-,"household, farm, unknown",unknown
+distance_km,Road distance from supplier to plant,numeric,km,15-250,none
+litres,Volume delivered,numeric,litres,"1-30,000",row dropped if missing
+temp_c,Milk temperature at the gate,numeric,°C,0-20,none
+fat_pct,Fat content,numeric,%,2.0-4.8,none
+protein_pct,Protein content,numeric,%,2.4-3.7,none
+somatic_cells_k,Somatic cell count,numeric,thousand cells/ml,"50-3,000",NaN
+bacteria_k,Total bacterial count,numeric,thousand CFU/ml,"5-5,000",none
+antibiotic_test,Antibiotic residue test,categorical,-,"negative, positive",none
+price_kzt_per_l,Price offered to the supplier,numeric,KZT per litre,180-260,none
+accepted,"TARGET: lab decision at the gate (1 accepted, 0 rejected)",binary,-,"0, 1",none
+month,Month number (derived),numeric,-,1-12,none
+season,"winter = Nov-Feb, summer = May-Aug, shoulder = other (derived)",categorical,-,"winter, summer, shoulder",none
+rejected,1 - accepted; target for Test A (derived),binary,-,"0, 1",none
+accepted_litres,litres if accepted else 0 (derived),numeric,litres,"0-30,000",none
